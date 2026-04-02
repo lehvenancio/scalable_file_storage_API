@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>File Upload System</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        input {
+            margin-bottom: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📁 Sistema de Upload de Arquivos</h1>
+
+    <!-- ========================= -->
+    <!-- 📤 UPLOAD -->
+    <!-- ========================= -->
+    <div class="box">
+        <h2>Enviar arquivo</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br>
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+
+    <!-- ========================= -->
+    <!-- 📄 LISTAR ARQUIVOS -->
+    <!-- ========================= -->
+    <div class="box">
+        <h2>Arquivos enviados</h2>
+
+        <button onclick="loadFiles()">Atualizar lista</button>
+
+        <ul id="fileList"></ul>
+    </div>
+
+    <!-- ========================= -->
+    <!-- ⚙️ SCRIPT -->
+    <!-- ========================= -->
+    <script>
+        async function loadFiles() {
+            try {
+                const response = await fetch('/files');
+                const data = await response.json();
+
+                const list = document.getElementById('fileList');
+                list.innerHTML = '';
+
+                data.files.forEach(file => {
+                    const item = document.createElement('li');
+
+                    item.innerHTML = `
+                        ID: ${file.id} | ${file.name} 
+                        <a href="/download/${file.id}">⬇️ Download</a>
+                    `;
+
+                    list.appendChild(item);
+                });
+
+            } catch (error) {
+                console.error('Erro ao carregar arquivos:', error);
+            }
+        }
+    </script>
+
+</body>
+</html>
